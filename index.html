@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuromi Lab — Flechas, Callbacks y Promesas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="kuromi-home">
+  <div class="kuromi-grid-bg" aria-hidden="true"></div>
+
+  <nav class="kuromi-nav">
+    <a href="index.html" class="active">✦ Inicio</a>
+    <a href="src/1_flecha.html">01 · Flecha</a>
+    <a href="src/2_callback.html">02 · Callback</a>
+    <a href="src/3_callback2.html">03 · Callback 2</a>
+    <a href="src/4_promesas.html">04 · Promesas 1</a>
+    <a href="src/5_promesas2.html">05 · Promesas 2</a>
+    <a href="src/6_promesas3.html">06 · Promesa 3</a>
+    <a href="src/7.final.html">07 · Final</a>
+  </nav>
+
+  <main class="home-stage">
+    <section class="kuromi-hero">
+      <div class="hero-copy">
+        <span class="badge-tag">☠</span>
+        <h1>Funciones Flecha, <span>Callbacks</span> &amp; Promesas</h1>
+    
+        <div class="hero-chips">
+          <span>✦ Arrow Functions</span>
+          <span>✦ Event Loop &amp; Callbacks</span>
+          <span>✦ Promises &amp; LocalStorage</span>
+        </div>
+      </div>
+
+      <!-- Ilustración SVG de Kuromi estilizada (puedes reemplazar este bloque por <img src="..."> si agregas una foto) -->
+      <div class="kuromi-avatar-box" aria-label="Ilustración temática de Kuromi">
+        <div class="avatar-ring"></div>
+        <svg class="kuromi-svg" viewBox="0 0 240 240" role="img" aria-label="Kuromi">
+          <defs>
+            <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff5ca8" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#8b45ff" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0f0b14" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hoodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#251738" />
+              <stop offset="60%" stop-color="#140d1f" />
+              <stop offset="100%" stop-color="#09060e" />
+            </linearGradient>
+          </defs>
+
+          <!-- Halo de luz detrás -->
+          <circle cx="120" cy="122" r="106" fill="url(#auraGrad)" />
+
+          <!-- Oreja izquierda caída con punta fucsia -->
+          <path d="M62 84 C26 98, 22 146, 44 166 C56 176, 68 164, 62 146 C56 130, 62 108, 76 98 Z"
+                fill="url(#hoodGrad)" stroke="#b69ae8" stroke-width="2.5" />
+          <path d="M35 154 C38 164, 48 171, 56 165 C48 158, 42 152, 35 154 Z"
+                fill="#ff5ca8" />
+
+          <!-- Oreja derecha caída con punta fucsia -->
+          <path d="M178 84 C214 98, 218 146, 196 166 C184 176, 172 164, 178 146 C184 130, 178 108, 164 98 Z"
+                fill="url(#hoodGrad)" stroke="#b69ae8" stroke-width="2.5" />
+          <path d="M205 154 C202 164, 192 171, 184 165 C192 158, 198 152, 205 154 Z"
+                fill="#ff5ca8" />
+
+          <!-- Gorro / cabeza de Kuromi -->
+          <path d="M64 118 C64 68, 176 68, 176 118 C176 156, 152 176, 120 176 C88 176, 64 156, 64 118 Z"
+                fill="url(#hoodGrad)" stroke="#c7adff" stroke-width="2.8" />
+
+          <!-- Cara crema -->
+          <ellipse cx="120" cy="134" rx="43" ry="33" fill="#fff8fc" />
+
+          <!-- Calaverita fucsia en la frente -->
+          <g transform="translate(120, 84)">
+            <circle cx="0" cy="0" r="10.5" fill="#ff5ca8" stroke="#140d1f" stroke-width="2" />
+            <rect x="-5.5" y="7" width="11" height="6" rx="2.5" fill="#ff5ca8" />
+            <circle cx="-3.8" cy="-1" r="2.2" fill="#140d1f" />
+            <circle cx="3.8" cy="-1" r="2.2" fill="#140d1f" />
+            <path d="M-2 3.5 L0 1.2 L2 3.5 Z" fill="#140d1f" />
+          </g>
+
+          <!-- Ojos y expresión traviesa -->
+          <ellipse cx="103" cy="132" rx="5.2" ry="6.8" fill="#1c1129" />
+          <circle cx="101.2" cy="129.5" r="2" fill="#ffffff" />
+
+          <ellipse cx="137" cy="132" rx="5.2" ry="6.8" fill="#1c1129" />
+          <circle cx="135.2" cy="129.5" r="2" fill="#ffffff" />
+
+          <!-- Mejillas sutiles -->
+          <ellipse cx="91" cy="140" rx="6" ry="3.2" fill="#ff5ca8" opacity="0.32" />
+          <ellipse cx="149" cy="140" rx="6" ry="3.2" fill="#ff5ca8" opacity="0.32" />
+
+          <!-- Sonrisa picarona -->
+          <path d="M111 143 Q116 148 120 143 Q124 148 129 143"
+                fill="none" stroke="#1c1129" stroke-width="2.4" stroke-linecap="round" />
+
+          <!-- Estrellitas decorativas -->
+          <path d="M42 56 L45 63 L52 66 L45 69 L42 76 L39 69 L32 66 L39 63 Z" fill="#d6baff" />
+          <path d="M198 52 L200 57 L205 59 L200 61 L198 66 L196 61 L191 59 L196 57 Z" fill="#ff5ca8" />
+        </svg>
+        <div class="avatar-caption"></div>
+      </div>
+    </section>
+
+    <section class="modules-section">
+      <div class="modules-head">
+        <h2>Módulos de Práctica</h2>
+        <span class="modules-sub">7 ejercicios listos para probar</span>
+      </div>
+
+      <div class="modules-grid">
+        <a href="src/1_flecha.html" class="module-card">
+          <span class="module-num">01</span>
+          <h3>Función Flecha</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/2_callback.html" class="module-card">
+          <span class="module-num">02</span>
+          <h3>Callback · Subtotal</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/3_callback2.html" class="module-card">
+          <span class="module-num">03</span>
+          <h3>Callback · Prioridad</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/4_promesas.html" class="module-card">
+          <span class="module-num">04</span>
+          <h3>Promesa · Nombre</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/5_promesas2.html" class="module-card">
+          <span class="module-num">05</span>
+          <h3>Promesa · Inventario</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/6_promesas3.html" class="module-card">
+          <span class="module-num">06</span>
+          <h3>Promesa · Envío</h3>
+          <span class="module-cta">Abrir módulo →</span>
+        </a>
+
+        <a href="src/7.final.html" class="module-card featured">
+          <span class="module-num">07 ★</span>
+          <h3>Proyecto Final</h3>
+          <span class="module-cta">Entrar al proyecto →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
